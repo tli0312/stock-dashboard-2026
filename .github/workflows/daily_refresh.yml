@@ -28,7 +28,7 @@ jobs:
           python-version: '3.11'
 
       - name: Install dependencies
-        run: pip install yfinance
+        run: pip install -r requirements.txt
 
       - name: Run data refresh
         run: python update_data.py
