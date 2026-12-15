@@ -26,19 +26,19 @@ except ImportError:
 
 # ── Stock definitions ──────────────────────────────────────────────────────
 STOCKS_META = [
-    {"ticker": "CRCL", "name": "Circle Internet Group", "start": 79.30,   "sector": "Fintech",        "reason": "Volatile first half: Feb peak +67% faded to a mid-year dip of −36%; recovered to +30% on renewed stablecoin momentum"},
-    {"ticker": "MU",   "name": "Micron Technology",     "start": 285.41,  "sector": "Semiconductors", "reason": "YTD leader: HBM / AI memory supercycle, price rose 3.4x, peaked +325% in July before a ~21% pullback"},
-    {"ticker": "ASML", "name": "ASML Holding NV",       "start": 1069.86, "sector": "Semiconductors", "reason": "Steady AI-capex climb with a May peak at +86%; eased to +54% after the July high"},
-    {"ticker": "RTX",  "name": "RTX Corp",              "start": 183.40,  "sector": "Defense",        "reason": "Defense backlog supports a gradual grind higher, +22% by May, held above +10% since"},
-    {"ticker": "GLDM", "name": "SPDR Gold MiniShares",  "start": 85.37,   "sector": "Commodity ETF",  "reason": "Gold hit a mid-year record (+25%) then gave back most gains; now only +4% YTD"},
-    {"ticker": "RKLB", "name": "Rocket Lab",            "start": 69.76,   "sector": "Aerospace",      "reason": "Parabolic spring run to +115% collapsed; faded from +140% to below year start"},
-    {"ticker": "COPX", "name": "Global X Copper Miners","start": 71.79,   "sector": "Mining ETF",     "reason": "Jan–Feb copper rout (−13%) fully reversed on grid/AI demand, now +27% YTD"},
-    {"ticker": "AMD",  "name": "Advanced Micro Devices","start": 214.16,  "sector": "Semiconductors", "reason": "AI datacenter momentum drove a May high of +171%; profit-taking cut it to +113%"},
-    {"ticker": "NVDA", "name": "NVIDIA Corp",           "start": 186.50,  "sector": "Semiconductors", "reason": "Quietly outperformed: Feb dip −12% recovered into a late-July ATH, +22% YTD"},
-    {"ticker": "VKTX", "name": "Viking Therapeutics",   "start": 35.18,   "sector": "Biotech",        "reason": "Trial-driven rollercoaster: −22% in February, +15% in March, now back near year start"},
-    {"ticker": "AVGO", "name": "Broadcom Inc",          "start": 346.10,  "sector": "Semiconductors", "reason": "Wildly volatile AI trade: +39% by April, −16% by May, settled +3% above start"},
-    {"ticker": "PLTR", "name": "Palantir Technologies", "start": 177.75,  "sector": "AI/Data",        "reason": "Deep March selloff to −40% mostly recovered; +3% YTD but far below its spring highs"},
-    {"ticker": "TSLA", "name": "Tesla Inc",             "start": 449.72,  "sector": "EV/Auto",        "reason": "Weak year: early Q1 slide to −23%, partial recovery, still 16% below year start"},
+    {"ticker": "CRCL", "name": "Circle Internet Group", "start": 79.30,   "sector": "Fintech",        "reason": "Peaked +68% in March; rival stablecoin plans, slowing USDC growth and a Nov–Dec crypto selloff drove it to −45%"},
+    {"ticker": "MU",   "name": "Micron Technology",     "start": 285.41,  "sector": "Semiconductors", "reason": "YTD leader: HBM shortage and a $50B quarterly sales guide drove a June peak of +325%; Nov AI-chip rout cut it to +159%"},
+    {"ticker": "ASML", "name": "ASML Holding NV",       "start": 1069.86, "sector": "Semiconductors", "reason": "AI chip demand and two 2026 guidance raises lifted it +85% by June; Q4 chip-stock rout trimmed it to +19%"},
+    {"ticker": "RTX",  "name": "RTX Corp",              "start": 183.40,  "sector": "Defense",        "reason": "Iran war missile demand, a $340B backlog and twice-raised guidance; peaked +22% in Aug, now +12%"},
+    {"ticker": "GLDM", "name": "SPDR Gold MiniShares",  "start": 85.37,   "sector": "Commodity ETF",  "reason": "Gold hit a Jan record near $5,600 (+25%), then sank as a hawkish Fed, rising rates and a strong dollar took hold; −15%"},
+    {"ticker": "RKLB", "name": "Rocket Lab",            "start": 69.76,   "sector": "Aerospace",      "reason": "SpaceX IPO buzz drove a May run to +115%; Neutron's first launch slipping to 2027 and the Nov selloff left it −18%"},
+    {"ticker": "COPX", "name": "Global X Copper Miners","start": 71.79,   "sector": "Mining ETF",     "reason": "Copper's record run lifted it +34% by late Aug; AI-trade unwind and weak China demand sent copper into a bear market, −18%"},
+    {"ticker": "AMD",  "name": "Advanced Micro Devices","start": 214.16,  "sector": "Semiconductors", "reason": "Meta 6 GW GPU deal powered an Oct 6 high of +203%; OpenAI demand doubts and the Nov AI selloff cut it to +91%"},
+    {"ticker": "NVDA", "name": "NVIDIA Corp",           "start": 186.50,  "sector": "Semiconductors", "reason": "Hit +28% on Oct 6, then CEO Huang's Nov resignation scandal, a reported SEC probe and a delayed 10-Q sent it to −34%"},
+    {"ticker": "VKTX", "name": "Viking Therapeutics",   "start": 35.18,   "sector": "Biotech",        "reason": "Obesity-drug swings: Sep trial pop faded to an Oct low of −31%; unconfirmed AbbVie buyout chatter lifted it to +13% in Dec"},
+    {"ticker": "AVGO", "name": "Broadcom Inc",          "start": 346.10,  "sector": "Semiconductors", "reason": "Custom AI-chip boom lifted it +39% by June; worries over its OpenAI/Anthropic financing guarantees erased it, now +1%"},
+    {"ticker": "PLTR", "name": "Palantir Technologies", "start": 177.75,  "sector": "AI/Data",        "reason": "Valuation fears sank it −40% by June; blowout Q2 sparked a 50% August rally; Nov AI selloff left it flat (−1%)"},
+    {"ticker": "TSLA", "name": "Tesla Inc",             "start": 449.72,  "sector": "EV/Auto",        "reason": "Q2 profit miss and falling deliveries sank it to −34% in July; SpaceX merger talks collapsed in Dec; −19%"},
 ]
 BENCHMARK_META = {"ticker": "VOO", "name": "Vanguard S&P 500", "start": 627.13, "sector": "ETF"}
 

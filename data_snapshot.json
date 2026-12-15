@@ -5,7 +5,7 @@
       "name": "Micron Technology",
       "start": 285.41,
       "sector": "Semiconductors",
-      "reason": "YTD leader: HBM / AI memory supercycle, price rose 3.4x, peaked +325% in July before a ~21% pullback",
+      "reason": "YTD leader: HBM shortage and a $50B quarterly sales guide drove a June peak of +325%; Nov AI-chip rout cut it to +159%",
       "dates": [
         "2025-12-31",
         "2026-01-02",
@@ -741,7 +741,7 @@
       "name": "Advanced Micro Devices",
       "start": 214.16,
       "sector": "Semiconductors",
-      "reason": "AI datacenter momentum drove a May high of +171%; profit-taking cut it to +113%",
+      "reason": "Meta 6 GW GPU deal powered an Oct 6 high of +203%; OpenAI demand doubts and the Nov AI selloff cut it to +91%",
       "dates": [
         "2025-12-31",
         "2026-01-02",
@@ -1477,7 +1477,7 @@
       "name": "ASML Holding NV",
       "start": 1069.86,
       "sector": "Semiconductors",
-      "reason": "Steady AI-capex climb with a May peak at +86%; eased to +54% after the July high",
+      "reason": "AI chip demand and two 2026 guidance raises lifted it +85% by June; Q4 chip-stock rout trimmed it to +19%",
       "dates": [
         "2025-12-31",
         "2026-01-02",
@@ -2213,7 +2213,7 @@
       "name": "Viking Therapeutics",
       "start": 35.18,
       "sector": "Biotech",
-      "reason": "Trial-driven rollercoaster: \u221222% in February, +15% in March, now back near year start",
+      "reason": "Obesity-drug swings: Sep trial pop faded to an Oct low of \u221231%; unconfirmed AbbVie buyout chatter lifted it to +13% in Dec",
       "dates": [
         "2025-12-31",
         "2026-01-02",
@@ -2949,7 +2949,7 @@
       "name": "RTX Corp",
       "start": 183.4,
       "sector": "Defense",
-      "reason": "Defense backlog supports a gradual grind higher, +22% by May, held above +10% since",
+      "reason": "Iran war missile demand, a $340B backlog and twice-raised guidance; peaked +22% in Aug, now +12%",
       "dates": [
         "2025-12-31",
         "2026-01-02",
@@ -3685,7 +3685,7 @@
       "name": "Broadcom Inc",
       "start": 346.1,
       "sector": "Semiconductors",
-      "reason": "Wildly volatile AI trade: +39% by April, \u221216% by May, settled +3% above start",
+      "reason": "Custom AI-chip boom lifted it +39% by June; worries over its OpenAI/Anthropic financing guarantees erased it, now +1%",
       "dates": [
         "2025-12-31",
         "2026-01-02",
@@ -4421,7 +4421,7 @@
       "name": "Palantir Technologies",
       "start": 177.75,
       "sector": "AI/Data",
-      "reason": "Deep March selloff to \u221240% mostly recovered; +3% YTD but far below its spring highs",
+      "reason": "Valuation fears sank it \u221240% by June; blowout Q2 sparked a 50% August rally; Nov AI selloff left it flat (\u22121%)",
       "dates": [
         "2025-12-31",
         "2026-01-02",
@@ -5157,7 +5157,7 @@
       "name": "SPDR Gold MiniShares",
       "start": 85.37,
       "sector": "Commodity ETF",
-      "reason": "Gold hit a mid-year record (+25%) then gave back most gains; now only +4% YTD",
+      "reason": "Gold hit a Jan record near $5,600 (+25%), then sank as a hawkish Fed, rising rates and a strong dollar took hold; \u221215%",
       "dates": [
         "2025-12-31",
         "2026-01-02",
@@ -5893,7 +5893,7 @@
       "name": "Global X Copper Miners",
       "start": 71.79,
       "sector": "Mining ETF",
-      "reason": "Jan\u2013Feb copper rout (\u221213%) fully reversed on grid/AI demand, now +27% YTD",
+      "reason": "Copper's record run lifted it +34% by late Aug; AI-trade unwind and weak China demand sent copper into a bear market, \u221218%",
       "dates": [
         "2025-12-31",
         "2026-01-02",
@@ -6629,7 +6629,7 @@
       "name": "Rocket Lab",
       "start": 69.76,
       "sector": "Aerospace",
-      "reason": "Parabolic spring run to +115% collapsed; faded from +140% to below year start",
+      "reason": "SpaceX IPO buzz drove a May run to +115%; Neutron's first launch slipping to 2027 and the Nov selloff left it \u221218%",
       "dates": [
         "2025-12-31",
         "2026-01-02",
@@ -7365,7 +7365,7 @@
       "name": "Tesla Inc",
       "start": 449.72,
       "sector": "EV/Auto",
-      "reason": "Weak year: early Q1 slide to \u221223%, partial recovery, still 16% below year start",
+      "reason": "Q2 profit miss and falling deliveries sank it to \u221234% in July; SpaceX merger talks collapsed in Dec; \u221219%",
       "dates": [
         "2025-12-31",
         "2026-01-02",
@@ -8101,7 +8101,7 @@
       "name": "NVIDIA Corp",
       "start": 186.5,
       "sector": "Semiconductors",
-      "reason": "Quietly outperformed: Feb dip \u221212% recovered into a late-July ATH, +22% YTD",
+      "reason": "Hit +28% on Oct 6, then CEO Huang's Nov resignation scandal, a reported SEC probe and a delayed 10-Q sent it to \u221234%",
       "dates": [
         "2025-12-31",
         "2026-01-02",
@@ -8837,7 +8837,7 @@
       "name": "Circle Internet Group",
       "start": 79.3,
       "sector": "Fintech",
-      "reason": "Volatile first half: Feb peak +67% faded to a mid-year dip of \u221236%; recovered to +30% on renewed stablecoin momentum",
+      "reason": "Peaked +68% in March; rival stablecoin plans, slowing USDC growth and a Nov\u2013Dec crypto selloff drove it to \u221245%",
       "dates": [
         "2025-12-31",
         "2026-01-02",
