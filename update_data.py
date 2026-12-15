@@ -14,6 +14,7 @@ GitHub Actions runs this automatically on weekdays at market close.
 import json
 import re
 import sys
+import time
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -42,58 +43,86 @@ STOCKS_META = [
 BENCHMARK_META = {"ticker": "VOO", "name": "Vanguard S&P 500", "start": 627.13, "sector": "ETF"}
 
 
-def fetch_ytd(ticker, dec31_price):
-    """Download YTD daily closes from Yahoo Finance."""
+YEAR_START = "2025-12-31"   # anchor day (Dec 31 close = 0% YTD)
+YEAR_END   = date(2026, 12, 31)
+SNAPSHOT   = Path(__file__).parent / "data_snapshot.json"
+
+
+def fetch_ytd(ticker, dec31_price, retries=3):
+    """Download 2026 daily closes from Yahoo Finance.
+
+    The first point is always the Dec 31 anchor price, followed by one point
+    per trading day *after* Dec 31, so dates / prices / ytd_pct line up 1:1.
+    """
     print(f"  Fetching {ticker}...", end=" ", flush=True)
+    end = min(date.today(), YEAR_END) + timedelta(days=1)
+    for attempt in range(1, retries + 1):
+        try:
+            hist = yf.Ticker(ticker).history(start=YEAR_START, end=str(end))
+            closes = hist["Close"].dropna() if not hist.empty else []
+            rows = [(str(d.date()), round(float(c), 2))
+                    for d, c in zip(getattr(closes, "index", []), closes)
+                    if str(d.date()) > YEAR_START]
+            if not rows:
+                raise ValueError("no data returned")
+            dates   = [YEAR_START]  + [d for d, _ in rows]
+            prices  = [dec31_price] + [p for _, p in rows]
+            ytd_pct = [round((p / dec31_price - 1) * 100, 2) for p in prices]
+            print(f"✅  {len(dates)} days  last=${prices[-1]:.2f} ({ytd_pct[-1]:+.2f}%)")
+            return {"dates": dates, "prices": prices, "ytd_pct": ytd_pct,
+                    "end": prices[-1], "ytd": ytd_pct[-1]}
+        except Exception as e:
+            if attempt < retries:
+                time.sleep(5 * attempt)
+            else:
+                print(f"❌ {e}")
+    return None
+
+
+def load_previous():
+    """Last good data, keyed by ticker, so one failed download never wipes history."""
     try:
-        t = yf.Ticker(ticker)
-        hist = t.history(start="2025-12-31", end=str(date.today() + timedelta(days=1)))
-        if hist.empty:
-            print("❌ no data")
-            return None
-        # Build date list starting from Dec 31 anchor
-        dates  = ["2025-12-31"] + [str(d.date()) for d in hist.index if str(d.date()) > "2025-12-31"]
-        prices = [dec31_price]  + [round(float(c), 2) for c in hist["Close"]]
-        ytd_pct = [round((p / dec31_price - 1) * 100, 2) for p in prices]
-        print(f"✅  {len(dates)} days  last=${prices[-1]:.2f} ({ytd_pct[-1]:+.2f}%)")
-        return {"dates": dates, "prices": prices, "ytd_pct": ytd_pct,
-                "end": prices[-1], "ytd": ytd_pct[-1]}
-    except Exception as e:
-        print(f"❌ {e}")
-        return None
+        snap = json.loads(SNAPSHOT.read_text(encoding="utf-8"))
+        return {s["ticker"]: s for s in snap["stocks"] + [snap["benchmark"]]}
+    except Exception:
+        return {}
 
 
 def build_data():
-    today = str(date.today())
-    print(f"\n📈  Fetching YTD data  ({today})\n")
+    print(f"\n📈  Fetching YTD data  ({date.today()})\n")
+    previous = load_previous()
+    live_count = 0
 
-    stocks_out = []
-    for meta in STOCKS_META:
+    def entry_for(meta):
+        nonlocal live_count
         live = fetch_ytd(meta["ticker"], meta["start"])
         if live:
-            entry = {**meta, **live, "rank": 0}
-        else:
-            entry = {**meta, "end": meta["start"], "ytd": 0.0, "rank": 0,
-                     "dates":  ["2025-12-31", today],
-                     "prices": [meta["start"], meta["start"]],
-                     "ytd_pct": [0.0, 0.0]}
-        stocks_out.append(entry)
+            live_count += 1
+            return {**meta, **live}
+        old = previous.get(meta["ticker"])
+        if old:
+            print(f"     ↳ keeping previous data for {meta['ticker']} (through {old['dates'][-1]})")
+            keep = {k: old[k] for k in ("dates", "prices", "ytd_pct", "end", "ytd")}
+            return {**meta, **keep}
+        return None
+
+    stocks_out = [e for e in (entry_for(m) for m in STOCKS_META) if e]
+    benchmark_out = entry_for(BENCHMARK_META)
+
+    if live_count == 0:
+        print("\n❌  Could not download any prices from Yahoo Finance; leaving the dashboard unchanged.")
+        sys.exit(1)
+    if not stocks_out or not benchmark_out:
+        print("\n❌  Missing data and no previous snapshot to fall back on.")
+        sys.exit(1)
 
     stocks_out.sort(key=lambda s: s["ytd"], reverse=True)
     for i, s in enumerate(stocks_out):
         s["rank"] = i + 1
 
-    bench_live = fetch_ytd(BENCHMARK_META["ticker"], BENCHMARK_META["start"])
-    if bench_live:
-        benchmark_out = {**BENCHMARK_META, **bench_live}
-    else:
-        benchmark_out = {**BENCHMARK_META, "end": BENCHMARK_META["start"], "ytd": 0.0,
-                         "dates":  ["2025-12-31", today],
-                         "prices": [BENCHMARK_META["start"], BENCHMARK_META["start"]],
-                         "ytd_pct": [0.0, 0.0]}
-
+    as_of = max(s["dates"][-1] for s in stocks_out + [benchmark_out])
     return {"stocks": stocks_out, "benchmark": benchmark_out,
-            "as_of": today, "data_source": "live"}
+            "as_of": as_of, "data_source": "live"}
 
 
 def inject_into_html(data):
@@ -145,6 +174,5 @@ if __name__ == "__main__":
     data = build_data()
     inject_into_html(data)
 
-    snap = Path(__file__).parent / "data_snapshot.json"
-    snap.write_text(json.dumps(data, indent=2), encoding="utf-8")
+    SNAPSHOT.write_text(json.dumps(data, indent=2), encoding="utf-8")
     print(f"📄  Snapshot saved → data_snapshot.json")
